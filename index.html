@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nathaniel Moreland – Fix It Flow</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    padding: 2rem;
+  }
+  .card-wrapper {
+    position: relative;
+    border-radius: 28px;
+    padding: 4px;
+    background: linear-gradient(to left,#ff0000,#ff4500,#ff8c00,#ffd700,#adff2f,#00fa9a,#00bfff,#7b68ee,#ee82ee,#ff69b4);
+    box-shadow: 0 0 0 3px #000, 0 0 40px 6px rgba(120,80,255,0.45), 0 0 80px 16px rgba(255,100,0,0.25);
+    width: 420px;
+    max-width: 100%;
+  }
+  .card {
+    background: #0f0f0f;
+    border-radius: 25px;
+    overflow: hidden;
+    position: relative;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,transparent 30%,rgba(255,255,255,0.07) 50%,transparent 70%);
+    pointer-events: none;
+    z-index: 10;
+  }
+  .card-header {
+    background: linear-gradient(to left,#ff0000,#ff4500,#ff8c00,#ffd700,#adff2f,#00fa9a,#00bfff,#7b68ee,#ee82ee,#ff69b4);
+    padding: 4px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .header-inner {
+    background: #0f0f0f;
+    width: 100%;
+    padding: 2rem 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    border-radius: 0 0 20px 20px;
+  }
+  .avatar-ring {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(to left,#ff4500,#ffd700,#00fa9a,#00bfff,#ee82ee);
+  }
+  .avatar-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+  }
+  .avatar-inner span {
+    background: linear-gradient(to left,#ff8c00,#00bfff,#ee82ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 34px;
+    letter-spacing: 3px;
+    line-height: 1;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255,255,255,0.9),1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,0 0 20px rgba(180,100,255,0.6),0 0 40px rgba(0,191,255,0.3);
+  }
+  .company {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 6px;
+    background: linear-gradient(to left,#ff4500,#ffd700,#00fa9a,#00bfff,#ee82ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    margin-top: -4px;
+  }
+  .divider {
+    width: 100%; height: 2px;
+    background: linear-gradient(to left,#ff0000,#ff8c00,#ffd700,#adff2f,#00fa9a,#00bfff,#7b68ee,#ee82ee,#ff69b4);
+  }
+  .card-body {
+    padding: 1.5rem 2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+  .icon-wrap {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .icon-wrap.phone { border-color: #ff4500; background: rgba(255,69,0,0.1); }
+  .icon-wrap.email { border-color: #00bfff; background: rgba(0,191,255,0.1); }
+  .icon-wrap.biz   { border-color: #adff2f; background: rgba(173,255,47,0.1); }
+  .icon-wrap svg { width: 17px; height: 17px; }
+  .icon-wrap.phone svg { stroke: #ff6030; }
+  .icon-wrap.email svg { stroke: #00bfff; }
+  .icon-wrap.biz   svg { stroke: #adff2f; }
+  .contact-label {
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #555;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .contact-value {
+    font-size: 15px;
+    font-weight: 400;
+    color: #fff;
+    text-shadow: 0 0 6px rgba(255,255,255,0.5),1px 1px 0 #000;
+    line-height: 1;
+  }
+  .qr-section {
+    padding: 0 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .qr-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #444;
+  }
+  .qr-frame {
+    padding: 3px;
+    border-radius: 14px;
+    background: linear-gradient(to left,#ff4500,#ffd700,#00fa9a,#00bfff,#ee82ee);
+  }
+  .qr-inner {
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+  }
+  .qr-inner img { display: block; width: 150px; height: 150px; }
+  .card-footer {
+    text-align: center;
+    padding: 0 0 1.25rem;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #2a2a2a;
+  }
+</style>
+</head>
+<body>
+<div class="card-wrapper">
+  <div class="card">
+    <div class="card-header">
+      <div class="header-inner">
+        <div class="avatar-ring">
+          <div class="avatar-inner"><span>NM</span></div>
+        </div>
+        <div>
+          <p class="name">Nathaniel Moreland</p>
+          <p class="company">Fix&nbsp;It&nbsp;Flow</p>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-body">
+      <a href="tel:+14028504532" class="contact-row">
+        <div class="icon-wrap phone">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 012 1.17a2 2 0 012 1.72 12.84 12.84 0 01.22 2 2 2 0 01-1.77 2"/>
+          </svg>
+        </div>
+        <div>
+          <p class="contact-label">Phone</p>
+          <p class="contact-value">(402) 850-4532</p>
+        </div>
+      </a>
+      <a href="mailto:Nmoreland51@gmail.com" class="contact-row">
+        <div class="icon-wrap email">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <polyline points="2,4 12,13 22,4"/>
+          </svg>
+        </div>
+        <div>
+          <p class="contact-label">Email</p>
+          <p class="contact-value">Nmoreland51@gmail.com</p>
+        </div>
+      </a>
+      <div class="contact-row">
+        <div class="icon-wrap biz">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2"/>
+            <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+            <line x1="12" y1="12" x2="12" y2="16"/>
+            <line x1="10" y1="14" x2="14" y2="14"/>
+          </svg>
+        </div>
+        <div>
+          <p class="contact-label">Business</p>
+          <p class="contact-value">Fix It Flow</p>
+        </div>
+      </div>
+    </div>
+    <div class="qr-section">
+      <p class="qr-label">Scan to save contact</p>
+      <div class="qr-frame">
+        <div class="qr-inner">
+          <img src="data:image/png;base64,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" alt="QR Code – Scan to save contact" />
+        </div>
+      </div>
+    </div>
+    <div class="card-footer">fixitflow &nbsp;·&nbsp; tap to connect</div>
+  </div>
+</div>
+</body>
+</html>
